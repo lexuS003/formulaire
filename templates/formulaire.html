@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full">
+    <h1 class="text-2xl font-bold text-center mb-6">📝 Formulaire d'Inscription</h1>
+    
+    {% if message %}
+    <div class="alert alert-{{ message.type }} mb-4">
+        <span>{{ message.text }}</span>
+    </div>
+    {% endif %}
+    
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        
+        <!-- Champ Nom -->
+        <div class="form-control">
+            <label class="label">
+                <span class="label-text">Nom complet</span>
+            </label>
+            {{ form.nom }}
+            {% if form.nom.errors %}
+            <div class="text-error text-sm mt-1">{{ form.nom.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Champ Email -->
+        <div class="form-control">
+            <label class="label">
+                <span class="label-text">Adresse email</span>
+            </label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <div class="text-error text-sm mt-1">{{ form.email.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- CHAMP TÉLÉPHONE AJOUTÉ -->
+        <div class="form-control">
+            <label class="label">
+                <span class="label-text">Numéro de téléphone</span>
+                <span class="label-text-alt">(Optionnel)</span>
+            </label>
+            {{ form.telephone }}
+            {% if form.telephone.errors %}
+            <div class="text-error text-sm mt-1">{{ form.telephone.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Champ Mot de passe -->
+        <div class="form-control">
+            <label class="label">
+                <span class="label-text">Mot de passe</span>
+            </label>
+            {{ form.mot_de_passe }}
+            {% if form.mot_de_passe.errors %}
+            <div class="text-error text-sm mt-1">{{ form.mot_de_passe.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Champ Confirmation -->
+        <div class="form-control">
+            <label class="label">
+                <span class="label-text">Confirmer le mot de passe</span>
+            </label>
+            {{ form.confirmer_mot_de_passe }}
+            {% if form.confirmer_mot_de_passe.errors %}
+            <div class="text-error text-sm mt-1">{{ form.confirmer_mot_de_passe.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Bouton de soumission -->
+        <div class="form-control mt-6">
+            <button type="submit" class="btn btn-primary w-full">
+                S'inscrire
+            </button>
+        </div>
+    </form>
+    
+    <!-- Lien vers la liste -->
+    <div class="divider"></div>
+    <div class="text-center">
+        <a href="{% url 'liste' %}" class="btn btn-outline w-full">
+            Voir tous les utilisateurs
+        </a>
+    </div>
+</div>
+{% endblock %}
